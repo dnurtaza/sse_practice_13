@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Assignment #06 — Daniyal Nurtaza — 24B031075</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.42; color: #1d2433; margin: 0; }
+  h1 { font-size: 22pt; margin: 0 0 4px; letter-spacing: -0.3px; }
+  h2 { font-size: 14pt; margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 2px solid #1f4e79; color: #1f4e79; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 14px 0 6px; color: #1d2433; break-after: avoid; }
+  p { margin: 4px 0 8px; }
+  ul { margin: 4px 0 8px 18px; padding: 0; } li { margin: 2px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 8.8pt; break-inside: auto; }
+  tr { break-inside: avoid; }
+  th, td { border: 1px solid #c9d1dc; padding: 4px 6px; vertical-align: top; text-align: left; }
+  th { background: #eaf0f7; font-weight: 600; }
+  code, .mono { font-family: "JetBrains Mono", Consolas, "Courier New", monospace; font-size: 8.3pt; background: #f3f5f8; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 8.2pt; background: #f3f5f8; border: 1px solid #dde3ea; padding: 6px 8px; white-space: pre-wrap; margin: 4px 0 10px; break-inside: avoid; }
+  .label { display: inline-block; font-size: 7.8pt; font-weight: 700; padding: 1px 6px; border-radius: 9px; }
+  .ok { background: #dcf3e4; color: #13653a; } .warn { background: #fff1d1; color: #7a5200; } .bad { background: #fde0de; color: #8e1c14; } .grey { background: #e7eaee; color: #39424e; }
+  .note { border-left: 4px solid #c98a00; background: #fff8e6; padding: 6px 10px; margin: 6px 0 10px; font-size: 9pt; break-inside: avoid; }
+  figure { margin: 6px 0 12px; break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; border: 1px solid #c9d1dc; }
+  figcaption { font-size: 8.3pt; color: #59636f; margin-top: 3px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid2 figure { margin: 0 0 10px; }
+  .title-page { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; break-after: page; }
+  .title-top { margin-top: 30mm; }
+  .kicker { font-size: 11pt; color: #1f4e79; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+  .subtitle { font-size: 13pt; color: #3a4554; margin-bottom: 18mm; }
+  .title-table td:first-child { width: 34%; font-weight: 600; background: #f5f7fa; }
+  .title-table td { font-size: 10pt; padding: 6px 9px; }
+  .pb { break-before: page; }
+  .small { font-size: 8.5pt; color: #4b5563; }
+  .wc { font-size: 8pt; color: #6b7280; }
+</style>
+</head>
+<body>
+
+<!-- ============================ TITLE PAGE ============================ -->
+<section class="title-page">
+  <div class="title-top">
+    <div class="kicker">AI-Driven Software Engineering</div>
+    <h1>Assignment #06</h1>
+    <div class="subtitle">Code-based vs low-code implementation, agentic code review and security assessment<br>
+      Application: <strong>Smart Campus — Room Availability Checker</strong></div>
+    <table class="title-table">
+      <tr><td>Student</td><td>Daniyal Nurtaza</td></tr>
+      <tr><td>Student ID</td><td>24B031075</td></tr>
+      <tr><td>Practice lessons</td><td>Tuesdays, 16:00–19:00 · Lesson #11 practice: 17.11.2026 · Lesson #12 practice: 24.11.2026</td></tr>
+      <tr><td>Assignment</td><td>Assignment #06 (Lesson #12), deadline 30.11.2026 23:59</td></tr>
+      <tr><td>Chosen application / feature</td><td>Smart Campus room booking app — feature “Check availability of Allen Hall 101 for a start time and duration”</td></tr>
+      <tr><td>Source code</td><td><span class="mono">https://github.com/dnurtaza/sse_practice_12/tree/assignment-06</span><br>
+        <span class="small">(branch <code>assignment-06</code>; Practice #12 baseline on <code>main</code>: https://github.com/dnurtaza/sse_practice_12)</span></td></tr>
+      <tr><td>Live demo — code-based</td><td><span class="mono">https://dnurtaza.github.io/sse_practice_12/</span></td></tr>
+      <tr><td>Live demo — low-code</td><td><span class="mono">https://app.appsmith.com/app/smart-campus-checker-practice-12/page1-6b058982b238dbe867c49d06</span></td></tr>
+      <tr><td>AI assistant used</td><td>Claude Opus 5.5 (Anthropic, model <code>claude-opus-5-5</code>), claude.ai app with shell and browser tools; Bolt.new (original prototype)</td></tr>
+      <tr><td>Data</td><td>Fictional sample data only. No payment, no real student records, no credentials.</td></tr>
+    </table>
+  </div>
+  <div class="small">Report structure: Task 01 Baseline and requirements · Task 02 Code-based implementation · Task 03 Low-code implementation · Task 04 Common test suite · Task 05 Agentic code review · Task 06 Security assessment · Task 07 Comparison · Task 08 Final engineering decision · AI-use record.</div>
+</section>
+
+<!-- ============================ TASK 01 ============================ -->
+<h2>Task 01 — Baseline and requirements</h2>
+
+<h3>1.1 User, problem, feature, scope</h3>
+<p><strong>User.</strong> A university student planning a self-study or group session in a campus room.
+<strong>Problem.</strong> Room schedules are opaque: a student cannot tell whether a time slot is free, whether the room is administratively blocked, or why a request would be rejected; free-text requests produce ambiguous answers and invalid inputs (past times, zero or excessive durations) are not reported clearly.
+<strong>Feature.</strong> “Check availability”: the student enters a start time (HH:MM) and a duration in minutes for room Allen Hall 101 and sets the room-status flag; the system returns a deterministic decision — Available or Unavailable — with one machine-readable reason code and one human-readable message. The check is read-only: it never creates, modifies or deletes a booking.
+<strong>Scope (in).</strong> One room (<code>r1</code>), one existing fictional booking 10:00–11:00 “CS101 Lecture”, a fixed reference current time of 09:00 so both implementations are reproducible, validation of start time format, duration range 1–120 minutes, same-day end (≤ 24:00), blocked-room rule, interval-overlap rule with touching endpoints allowed, error feedback for invalid input.
+<strong>Scope (out).</strong> Authentication, booking creation, persistence, multiple rooms, real clock, notifications, real LLM calls (the Practice #11 explanation module uses a mock adapter with a deterministic fallback). Both implementations use identical inputs, outputs, rules and evaluation order.</p>
+<p class="wc">Word count of 1.1: 206.</p>
+
+<h3>1.2 Acceptance criteria (observable)</h3>
+<table>
+<tr><th style="width:7%">ID</th><th>Criterion</th><th style="width:25%">Observable result</th></tr>
+<tr><td>AC1</td><td>Start time must be strictly after the reference time 09:00.</td><td>08:00 → <code>PAST_TIME</code>, message “Start time must be in the future (after 09:00).”</td></tr>
+<tr><td>AC2</td><td>Duration must be a whole number &gt; 0 and ≤ 120 minutes; the booking must end by 24:00.</td><td>0 → <code>INVALID_DURATION</code>; 121 → <code>TOO_LONG</code>; 23:30+60 → <code>OUT_OF_DAY</code></td></tr>
+<tr><td>AC3</td><td>An interval overlapping an existing booking is Unavailable; touching endpoints do not overlap (half-open intervals <code>[start, end)</code>).</td><td>10:30+60 → <code>OVERLAP</code>; 11:00+60 → <code>AVAILABLE</code></td></tr>
+<tr><td>AC4</td><td>A blocked room is Unavailable; BLOCKED takes precedence over OVERLAP.</td><td>blocked, 11:30+60 → <code>BLOCKED</code></td></tr>
+<tr><td>AC5</td><td>A decision is always displayed; existing bookings are never changed by any number of checks.</td><td>Booking JSON identical before/after T1–T7 (T8)</td></tr>
+<tr><td>AC6 (invalid input, failure handling)</td><td>Invalid or missing input yields a validation message, never an exception, stack trace or “Available”.</td><td>Empty start → <code>INVALID_START</code>; HTML payload → validation message, no script execution</td></tr>
+</table>
+
+<h3>1.3 Contract: inputs, outputs, example data, expected results</h3>
+<table>
+<tr><th>Inputs</th><th>Outputs</th></tr>
+<tr><td><code>startTime</code>: string HH:MM (24 h)<br><code>durationMinutes</code>: raw form value (validated, never trusted)<br><code>blocked</code>: boolean room-status flag<br>bookings: fixed fictional list</td>
+<td><code>available</code>: boolean<br><code>reasonCode</code> ∈ {AVAILABLE, INVALID_START, INVALID_DURATION, TOO_LONG, PAST_TIME, OUT_OF_DAY, BLOCKED, OVERLAP}<br><code>message</code>: visible text</td></tr>
+</table>
+<p><strong>Evaluation order</strong> (first failing rule wins): INVALID_START → INVALID_DURATION → TOO_LONG → PAST_TIME → OUT_OF_DAY → BLOCKED → OVERLAP → AVAILABLE.
+<strong>Example data:</strong> room Allen Hall 101 (capacity 40); booking <code>b1</code> 10:00–11:00 “CS101 Lecture”; reference time 09:00. Expected results per input: Task 04 table.</p>
+
+<h3>1.4 Preserved starting version, tools and environment</h3>
+<table>
+<tr><th style="width:24%">Item</th><th>Value</th></tr>
+<tr><td>Starting version</td><td>Bolt.new export of the Practice #11 checker → git tag <code>practice12-baseline</code> (commit <code>6e1923b</code>). Assignment #06 starts from <code>main</code> @ <code>708649a</code>; all changes on branch <code>assignment-06</code>.</td></tr>
+<tr><td>Stack</td><td>React 18.3.1, TypeScript 5.6, Vite 5.4, Vitest 2.1.9, Tailwind 3.4, lucide-react 0.446</td></tr>
+<tr><td>Environment</td><td>Node 22.23.5, npm 10.9.9; Linux container (AI agent) and student's Windows PC; Google Chrome (headless) for UI/DAST runs</td></tr>
+<tr><td>Low-code platform</td><td>Appsmith Cloud, free plan, student account</td></tr>
+<tr><td>Baseline checks</td><td><code>npm test</code> 139 passed · typecheck exit 0 · lint exit 0 · build OK (re-run 30.11.2026 before any Assignment #06 change)</td></tr>
+</table>
+<figure><img src="../../evidence/screenshots/baseline_vitest_108_passed_student.png" style="width:80%"><figcaption>Fig. 1 — Practice #12 baseline: test run on the student's machine (108 tests at tag <code>practice12-baseline</code>).</figcaption></figure>
+
+<!-- ============================ TASK 02 ============================ -->
+<h2>Task 02 — Code-based implementation</h2>
+<h3>2.1 Architecture: validation / core logic / output separated</h3>
+<table>
+<tr><th style="width:20%">Layer</th><th style="width:33%">File</th><th>Responsibility</th></tr>
+<tr><td>Input validation</td><td><code>src/contract/validate.ts</code></td><td>Regex <code>^([01]\d|2[0-3]):([0-5]\d)$</code>; integer duration 1–120; future start; same-day end. Reads no booking data.</td></tr>
+<tr><td>Core logic</td><td><code>src/contract/checkContract.ts</code> → <code>src/booking.ts</code></td><td>Calls the unchanged Practice #11 rule engine <code>checkAvailability</code> on a copy of the room; maps result to <code>{available, reasonCode, message}</code>. Pure function.</td></tr>
+<tr><td>Reason mapping</td><td><code>src/explain/explainAvailability.ts</code></td><td><code>resultToReasonCode</code> (fixed in Assignment #06, finding F1)</td></tr>
+<tr><td>User-facing output</td><td><code>src/components/ContractChecker.tsx</code>, <code>src/Root.tsx</code></td><td>Form, result panel (green / amber / red), in-app T1–T8 runner. Output rendered as React text nodes only.</td></tr>
+<tr><td>Tests</td><td><code>tests/*.test.ts(x)</code></td><td>147 Vitest tests (139 baseline + 8 Assignment #06 regression tests)</td></tr>
+<tr><td>CI / deploy</td><td><code>.github/workflows/pages.yml</code></td><td>npm ci → test → typecheck → lint → build → GitHub Pages (permissions hardened, finding F3)</td></tr>
+</table>
+<p><strong>Workflow:</strong> UI event (Check) → <code>validateRequest</code> → (fail → validation result) → <code>checkAvailability(copy)</code> → <code>resultToReasonCode</code> → <code>ContractResult</code> → <code>ContractResultPanel</code>.</p>
+
+<h3>2.2 Build and run instructions</h3>
+<pre>git clone https://github.com/dnurtaza/sse_practice_12.git
+cd sse_practice_12
+git checkout assignment-06
+npm ci                 # Node 22
+npm test               # 147 tests
+npm run typecheck && npm run lint
+npm run dev            # http://localhost:5173  (tab "#12 Checker")
+npm run build && npx vite preview   # production build, used for DAST</pre>
+
+<h3>2.3 Working demonstration</h3>
+<div class="grid2">
+<figure><img src="../../evidence/screenshots/code_T2.png"><figcaption>Fig. 2 — Code-based: T2, overlap → Unavailable · OVERLAP.</figcaption></figure>
+<figure><img src="../../evidence/screenshots/code_T4.png"><figcaption>Fig. 3 — Code-based: T4, duration 0 → validation feedback.</figcaption></figure>
+</div>
+<figure><img src="../../evidence/assignment06/screenshots/code_A6_runner_after_fixes.png" style="width:78%"><figcaption>Fig. 4 — Code-based after Assignment #06 fixes (local production build, 30.11.2026): in-app runner 8 / 8 passed.</figcaption></figure>
+
+<h3>2.4 AI prompts, substantive edits and own decisions</h3>
+<table>
+<tr><th style="width:30%">AI prompt (summary)</th><th>AI output / edit</th><th style="width:32%">Decision made by the student</th></tr>
+<tr><td>Freeze Bolt export as baseline, write shared contract and T1–T8 before code (Practice #12)</td><td><code>docs/CONTRACT.md</code>, <code>testCases.ts</code>, baseline tag</td><td>Fixed reference time 09:00 for reproducibility; one room only; no persistence</td></tr>
+<tr><td>Implement contract on top of the existing engine without changing it</td><td><code>src/contract/*</code>, <code>ContractChecker.tsx</code></td><td>Reuse <code>booking.ts</code> unchanged (verified by empty git diff)</td></tr>
+<tr><td>Remove dependency flagged by SCA</td><td>Removed unused <code>@supabase/supabase-js</code></td><td>Approved removal (high-severity <code>ws</code> advisory)</td></tr>
+<tr><td>Assignment #06: review the code-based implementation read-only, list findings with evidence; no edits</td><td>8 candidate findings (Task 05)</td><td>Selected F1 and F3 for fixing; deferred F2 (contract change in both builds)</td></tr>
+<tr><td>Write failing regression tests first, then fix F1 and F3</td><td>4 commits on <code>assignment-06</code></td><td>Approved push to a branch only (no push to <code>main</code>, per <code>AGENTS.md</code>)</td></tr>
+</table>
+
+<!-- ============================ TASK 03 ============================ -->
+<h2>Task 03 — Low-code implementation (Appsmith)</h2>
+<div class="note"><strong>Label — AI-built:</strong> the Appsmith app was built in Practice #12 (24.11.2026) by the AI agent operating the Appsmith editor in the browser on the student's account after the student signed in. Nothing in the low-code solution is mocked or simulated; all low-code test results below are observed in the deployed app.</div>
+<table>
+<tr><th style="width:22%">Widget / element</th><th style="width:26%">Name</th><th>Configuration</th></tr>
+<tr><td>Text</td><td><code>TitleText</code>, <code>BookingsText</code></td><td>Title; read-only booking 10:00–11:00; reference time 09:00</td></tr>
+<tr><td>Input (text)</td><td><code>StartInput</code>, <code>DurationInput</code></td><td>“Start time (HH:MM)”, “Duration (minutes)”</td></tr>
+<tr><td>Switch</td><td><code>BlockedSwitch</code></td><td>Room status, default off</td></tr>
+<tr><td>Buttons</td><td><code>CheckButton</code>, <code>ResetButton</code>, <code>RunTestsButton</code></td><td><code>{{Checker.check()}}</code>, <code>{{Checker.reset()}}</code>, <code>{{Checker.runTests()}}</code></td></tr>
+<tr><td>Text (result)</td><td><code>ResultText</code></td><td>Bound to <code>appsmith.store.result</code>; colour expression green / amber / red</td></tr>
+<tr><td>Table</td><td><code>TestsTable</code></td><td><code>{{appsmith.store.tests || []}}</code></td></tr>
+<tr><td>JS object (expression)</td><td><code>Checker</code> (<code>lowcode/Checker.js</code>)</td><td>Fixed sample data, rule evaluation in the contract order, T1–T8 runner. Required: no visual block exists for interval overlap and ordered validation.</td></tr>
+<tr><td>Datasources</td><td>—</td><td>None (<code>datasourceList: []</code> in export)</td></tr>
+</table>
+<h3>3.1 Platform restrictions and workarounds (free plan, no subscription purchased)</h3>
+<table>
+<tr><th style="width:30%">Restriction</th><th>Workaround / status</th></tr>
+<tr><td>No test framework, no CI</td><td>T1–T8 runner implemented as a JS function plus manual runs through the form. <span class="label warn">Limitation</span> the runner calls <code>evaluate()</code> directly and bypasses widget bindings (did not detect D2).</td></tr>
+<tr><td>Git sync not configured; no diff of widget changes</td><td>Manual JSON export committed: <code>lowcode/appsmith-export.json</code></td></tr>
+<tr><td>Reserved word as table key (D1)</td><td>Key <code>case</code> renamed to <code>scenario</code></td></tr>
+<tr><td>Widget rename auto-refactors JS (D2)</td><td>Reference restored to <code>StartInput.text</code>, redeployed, manual retest</td></tr>
+<tr><td>Narrow screens</td><td>Functional at 375 px; label truncation and horizontal table scroll remain</td></tr>
+</table>
+<div class="grid2">
+<figure><img src="../../evidence/screenshots/lowcode/lc_T2.png"><figcaption>Fig. 5 — Low-code (deployed): T2 overlap.</figcaption></figure>
+<figure><img src="../../evidence/screenshots/lowcode/lc_T4.png"><figcaption>Fig. 6 — Low-code (deployed): T4 validation feedback.</figcaption></figure>
+</div>
+<figure><img src="../../evidence/screenshots/lowcode/lc_T8_runner_deployed.jpg" style="width:74%"><figcaption>Fig. 7 — Low-code (deployed): in-app runner T1–T8, 8 / 8 PASS.</figcaption></figure>
+
+<!-- ============================ TASK 04 ============================ -->
+<h2>Task 04 — Common test suite</h2>
+<p>Prepared before implementation (<code>docs/CONTRACT.md</code>, commit <code>dae9fcf</code>). Room Allen Hall 101, booking 10:00–11:00, reference time 09:00. Code-based observed: Vitest + UI run in headless Chrome on the production build (<code>evidence/assignment06/04_dast_ui_run.txt</code>, 30.11.2026). Low-code observed: deployed Appsmith app, manual form input (<code>lc_T1</code>–<code>lc_T7</code>) and runner (<code>lc_T8_runner_deployed</code>). No simulated result is counted as a pass.</p>
+<table>
+<tr><th>ID</th><th>Category</th><th>Input (start, duration, status)</th><th>Expected</th><th>Code-based observed</th><th>Low-code observed</th><th>Pass/Fail</th></tr>
+<tr><td>T1</td><td>Normal</td><td>11:30, 60, open</td><td>Available · AVAILABLE</td><td>Available · AVAILABLE</td><td>AVAILABLE [AVAILABLE]</td><td><span class="label ok">Pass / Pass</span></td></tr>
+<tr><td>T2</td><td>Normal (conflict)</td><td>10:30, 60, open</td><td>Unavailable · OVERLAP</td><td>Unavailable · OVERLAP</td><td>UNAVAILABLE [OVERLAP]</td><td><span class="label ok">Pass / Pass</span></td></tr>
+<tr><td>T3</td><td>Normal (blocked)</td><td>11:30, 60, blocked</td><td>Unavailable · BLOCKED</td><td>Unavailable · BLOCKED</td><td>UNAVAILABLE [BLOCKED]</td><td><span class="label ok">Pass / Pass</span></td></tr>
+<tr><td>T4</td><td>Boundary / invalid; error feedback</td><td>11:30, 0, open</td><td>Validation · INVALID_DURATION + message</td><td>Check your input · INVALID_DURATION</td><td>CHECK YOUR INPUT [INVALID_DURATION]</td><td><span class="label ok">Pass / Pass</span></td></tr>
+<tr><td>T5</td><td>Boundary (max+1); error feedback</td><td>11:30, 121, open</td><td>Validation · TOO_LONG + message</td><td>Check your input · TOO_LONG</td><td>CHECK YOUR INPUT [TOO_LONG]</td><td><span class="label ok">Pass / Pass</span></td></tr>
+<tr><td>T6</td><td>Invalid (past); error feedback</td><td>08:00, 60, open</td><td>Validation · PAST_TIME + message</td><td>Check your input · PAST_TIME</td><td>CHECK YOUR INPUT [PAST_TIME]</td><td><span class="label ok">Pass / Pass</span></td></tr>
+<tr><td>T7</td><td>Boundary (touching endpoint)</td><td>11:00, 60, open</td><td>Available · AVAILABLE</td><td>Available · AVAILABLE</td><td>AVAILABLE [AVAILABLE]</td><td><span class="label ok">Pass / Pass</span></td></tr>
+<tr><td>T8</td><td>Repeated operations</td><td>T1–T7 executed, then repeated (T1, T2 twice)</td><td>Bookings unchanged; identical results on repeat</td><td>unchanged (deep-equal + JSON snapshot); repeats identical</td><td>unchanged (JSON snapshot in runner)</td><td><span class="label ok">Pass / Pass</span></td></tr>
+</table>
+<p><strong>Totals:</strong> code-based 8 / 8, low-code 8 / 8 (low-code T1 failed with <code>INVALID_START</code> before defect D2 was repaired in Practice #12; recorded as an observed failure).</p>
+<h3>4.1 Supplementary invalid-input runs (not counted in the 8 cases)</h3>
+<table>
+<tr><th>Input</th><th>Expected</th><th>Code-based observed (UI)</th><th>Low-code</th></tr>
+<tr><td>Empty start</td><td>INVALID_START</td><td>INVALID_START <span class="label ok">Pass</span></td><td>same rule in <code>Checker.js</code></td></tr>
+<tr><td>Empty / negative / 1.5 duration</td><td>INVALID_DURATION</td><td>INVALID_DURATION <span class="label ok">Pass</span></td><td>same rule</td></tr>
+<tr><td>23:30, 60</td><td>OUT_OF_DAY</td><td>OUT_OF_DAY <span class="label ok">Pass</span></td><td>same rule</td></tr>
+<tr><td>Duration <code>&lt;img src=x onerror=alert(1)&gt;</code></td><td>Validation message, no script</td><td>INVALID_DURATION, 0 dialogs, 0 page errors <span class="label ok">Pass</span></td><td>plain-text Text widget</td></tr>
+<tr><td>Duration <code>1e2</code></td><td>Validation error (not a whole-number string)</td><td>AVAILABLE 11:30–13:10 <span class="label bad">Fail — finding F2</span></td><td>AVAILABLE (logic run in Node) <span class="label bad">Fail — F2</span></td></tr>
+</table>
+
+<!-- ============================ TASK 05 ============================ -->
+<h2>Task 05 — Agentic code review</h2>
+<p><strong>Procedure.</strong> (1) Claude Opus 5.5 was instructed to review the code-based implementation (<code>src/contract</code>, <code>src/booking.ts</code>, <code>src/explain</code>, UI, CI workflow, dependencies) for correctness, security, maintainability, testing and failure handling, <em>without modifying files</em>. (2) Each candidate finding was verified independently: code location, reproduction probe (Vitest probe, headless UI run, Node run of <code>Checker.js</code>), or tool output (<code>npm audit</code>, grep). (3) Confirmed findings received failing regression tests first; fixes were applied only after verification; the student approved scope and push.</p>
+<table>
+<tr><th style="width:5%">#</th><th style="width:25%">Candidate finding (area)</th><th style="width:19%">Location</th><th>Verification evidence</th><th style="width:12%">Classification</th><th style="width:11%">Action</th></tr>
+<tr><td>F1</td><td><code>resultToReasonCode</code> classifies by substring anywhere in the message; the overlap message embeds the free-text booking purpose → wrong reason code (correctness, failure handling)</td><td><code>src/explain/explainAvailability.ts</code> L126–140 (before fix)</td><td>Probe: booking purpose “Room blocked for exam”, 10:30+60 open → <code>BLOCKED</code>, message “room is blocked” although the room is open. Purpose “…duration 3h” → engine code <code>TOO_LONG</code>. Tests R1-a, R1-b fail before fix.</td><td><span class="label bad">Confirmed</span></td><td>Fixed (R1)</td></tr>
+<tr><td>F2</td><td>Duration parser accepts non-canonical numeric strings via <code>Number()</code>: <code>1e2</code>, <code>0x3C</code>, <code>+60</code>, <code>60.0</code> (validation)</td><td><code>src/contract/validate.ts</code> L23; <code>lowcode/Checker.js</code> L22</td><td>Probe: <code>1e2</code> → AVAILABLE 11:30–13:10 (UI screenshot Fig. 8); <code>0x3C</code> → 60 min. Same behaviour in low-code logic (Node run). Affects both builds identically.</td><td><span class="label bad">Confirmed</span></td><td>Deferred: contract change in both builds</td></tr>
+<tr><td>F3</td><td>CI grants <code>pages: write</code> and <code>id-token: write</code> to every job, including the build job that runs <code>npm ci</code> install scripts and tests (security, least privilege)</td><td><code>.github/workflows/pages.yml</code> L10–13 (before fix)</td><td>File inspection; tests R2-a, R2-c fail before fix.</td><td><span class="label bad">Confirmed</span></td><td>Fixed (R2)</td></tr>
+<tr><td>F4</td><td><code>checkContract</code> maps any engine code other than BLOCKED/OVERLAP to <code>OVERLAP</code> (silent fallback, failure handling)</td><td><code>src/contract/checkContract.ts</code> L39–41</td><td>Code path exists; no input reaches it because <code>validateRequest</code> rejects all such cases first (147 tests, DAST inputs). Not reproducible.</td><td><span class="label warn">Plausible / unverified</span></td><td>Documented; fail-closed error recommended</td></tr>
+<tr><td>F5</td><td>Vulnerable dev dependencies (SCA)</td><td><code>package-lock.json</code></td><td><code>npm audit</code>: 24 (2 critical <code>vitest</code>/<code>tinypool</code>, 13 high incl. <code>vite</code>, <code>postcss</code>); <code>npm audit --omit=dev</code>: 0. Dev tools run only on developer machines and CI, not in the browser bundle.</td><td><span class="label bad">Confirmed</span> (low exposure)</td><td>Deferred: major upgrades</td></tr>
+<tr><td>F6</td><td>GitHub Actions referenced by mutable tags (<code>@v4</code>, <code>@v3</code>), not commit SHAs (supply chain)</td><td><code>pages.yml</code> L24, 25, 34, 49</td><td>Inspection; exploitation requires compromise of the action repositories — not demonstrated.</td><td><span class="label warn">Plausible / unverified</span></td><td>Condition for release</td></tr>
+<tr><td>F7</td><td>XSS: user input or booking purpose rendered as HTML in the result panel</td><td><code>ContractChecker.tsx</code></td><td>SAST: no <code>innerHTML</code>/<code>dangerouslySetInnerHTML</code>/<code>eval</code> in <code>src</code>; React text escaping; DAST HTML payload → 0 dialogs; test C-UI4 renders <code>&lt;img onerror&gt;</code> as text.</td><td><span class="label grey">Unsupported</span></td><td>None</td></tr>
+<tr><td>F8</td><td>Shallow copy <code>{...room}</code> lets the engine mutate fixture bookings</td><td><code>checkContract.ts</code> L26–27</td><td>Engine performs only <code>filter</code> (no writes); T8 deep-equal and JSON snapshot unchanged after all runs.</td><td><span class="label grey">Unsupported</span></td><td>None</td></tr>
+</table>
+
+<h3>5.1 Fixes applied (branch <code>assignment-06</code>)</h3>
+<table>
+<tr><th style="width:8%">Fix</th><th>Change</th><th style="width:34%">Verification</th></tr>
+<tr><td>R1 (F1)</td><td><code>resultToReasonCode</code> matches the fixed message <em>prefixes</em> emitted by <code>checkAvailability</code> (ordered table <code>REASON_PREFIXES</code>, <code>startsWith</code>) instead of <code>includes</code> on the full text. Engine (<code>booking.ts</code>) unchanged. Commit <code>99c62b1</code>.</td><td>R1-a…R1-e: 4 failing → all pass; T1–T8 unchanged; explanation tests (39) pass.</td></tr>
+<tr><td>R2 (F3)</td><td>Workflow-level <code>permissions: contents: read</code>; <code>pages: write</code>, <code>id-token: write</code> moved to the <code>deploy</code> job only. Commit <code>47d247d</code>.</td><td>R2-a…R2-c pass; deploy job retains exactly the rights required by <code>actions/deploy-pages</code>.</td></tr>
+</table>
+<pre>Before fixes (tests committed first, 1da9f0a):  Tests  4 failed | 4 passed (8)
+After fixes:  Test Files 12 passed (12) · Tests 147 passed (147) · typecheck exit 0 · lint exit 0 · build OK</pre>
+<figure><img src="../../evidence/assignment06/screenshots/code_A6_exponent_1e2.png" style="width:70%"><figcaption>Fig. 8 — Finding F2 reproduced on the local production build: duration “1e2” accepted as 100 minutes.</figcaption></figure>
+
+<!-- ============================ TASK 06 ============================ -->
+<h2>Task 06 — Security assessment</h2>
+<h3>6.1 Threat model</h3>
+<table>
+<tr><th style="width:20%">Element</th><th>Content</th></tr>
+<tr><td>Assets</td><td>(A1) integrity of booking data; (A2) correctness of the availability decision; (A3) source repository and CI pipeline with Pages deploy rights / OIDC token; (A4) public sites (GitHub Pages, Appsmith app); (A5) student's GitHub and Appsmith accounts; (A6) AI agent's tool access (shell, browser, repository).</td></tr>
+<tr><td>Trust boundaries</td><td>(B1) browser user input → validation layer; (B2) fixture/booking text → rule mapping (F1); (B3) npm registry and GitHub Actions → CI runner; (B4) CI build job → deploy job; (B5) Appsmith vendor platform ↔ student workspace; (B6) AI agent ↔ student accounts, files and web content.</td></tr>
+<tr><td>Attack surfaces</td><td>Form fields (start, duration, switch); public URLs; third-party packages and actions; Appsmith share link and workspace roles; repository files and web pages read by the agent.</td></tr>
+<tr><td>Likely misuse</td><td>Malformed input producing an unintended decision (F2); HTML/script injection into output (F7, not exploitable); data-driven misclassification (F1, fixed); compromised dependency/action abusing deploy rights (F3 fixed, F5/F6 residual); Appsmith app accidentally shared with edit rights; prompt injection through files or web content read by the agent.</td></tr>
+</table>
+<h3>6.2 Security checklist</h3>
+<table>
+<tr><th style="width:22%">Check</th><th>Code-based</th><th>Low-code (Appsmith)</th><th style="width:9%">Status</th></tr>
+<tr><td>Input handling</td><td>Strict HH:MM regex; integer duration; ordered validation. Gap: F2</td><td>Same rules in <code>Checker.js</code>; same gap F2</td><td><span class="label warn">Partial</span></td></tr>
+<tr><td>Output handling / XSS</td><td>React text nodes only; no HTML sinks (SAST); DAST payload inert</td><td>Text widget renders plain text; input never placed into bindings as code</td><td><span class="label ok">OK</span></td></tr>
+<tr><td>Injection (SQL / command)</td><td>No backend, DB, <code>eval</code></td><td>No datasource, no queries</td><td><span class="label ok">OK</span></td></tr>
+<tr><td>Permissions</td><td>No write operations; CI least privilege (R2)</td><td>Edit rights: workspace admin (student) only; no invited users</td><td><span class="label ok">OK</span></td></tr>
+<tr><td>Public sharing</td><td>Static public site, fictional data</td><td>App public in view mode only</td><td><span class="label ok">OK</span></td></tr>
+<tr><td>Secrets</td><td>grep: no keys/tokens/passwords; no <code>.env</code>; no network or storage calls</td><td>Export: 0 e-mail addresses, no tokens or credentials</td><td><span class="label ok">OK</span></td></tr>
+<tr><td>Dependencies</td><td>Runtime: 0 advisories; dev: 24 (F5); actions not SHA-pinned (F6)</td><td>Vendor-managed; not auditable or pinnable by the student</td><td><span class="label warn">Residual</span></td></tr>
+<tr><td>Transport / headers</td><td>HTTPS (GitHub Pages); no CSP header possible on Pages</td><td>HTTPS, vendor headers</td><td><span class="label warn">Residual</span></td></tr>
+</table>
+<h3>6.3 SAST, DAST, SCA — definitions and application</h3>
+<table>
+<tr><th style="width:12%">Method</th><th style="width:33%">Definition</th><th>Applied to this project (evidence)</th></tr>
+<tr><td>SAST</td><td>Static Application Security Testing: inspection of source code without executing it, to detect dangerous patterns (sinks, secrets, unsafe APIs, misconfiguration).</td><td>grep for HTML/JS sinks, secrets, network/storage calls in <code>src</code>, <code>lowcode</code>, <code>.github</code>; manual review of <code>pages.yml</code> (F3, F6) and reason mapping (F1). <code>evidence/assignment06/03_sast_sca.txt</code>. ESLint + <code>tsc --noEmit</code> in CI.</td></tr>
+<tr><td>DAST</td><td>Dynamic Application Security Testing: black-box checks against the running application through its interfaces.</td><td>Own local production build only (<code>vite preview</code>, headless Chrome): T1–T8, repeats, empty/negative/decimal/exponent/HTML inputs; dialog and page-error monitoring. Appsmith: own deployed app, manual inputs only. No scanning of GitHub or Appsmith infrastructure (not authorised). <code>04_dast_ui_run.txt</code>.</td></tr>
+<tr><td>SCA</td><td>Software Composition Analysis: inventory of third-party components and matching against known-vulnerability databases.</td><td><code>npm audit --omit=dev</code> → 0 (runtime: react, react-dom, lucide-react); full <code>npm audit</code> → 24 dev findings (F5); unused <code>@supabase/supabase-js</code> removed in Practice #12. Appsmith runtime: vendor responsibility.</td></tr>
+</table>
+<h3>6.4 Agent / tool permissions and prompt-injection exposure</h3>
+<table>
+<tr><th style="width:24%">Aspect</th><th>Observation</th></tr>
+<tr><td>Agent environment</td><td>Isolated cloud Linux container; shell limited to the container; repository obtained via anonymous read-only clone.</td></tr>
+<tr><td>Write access</td><td>No GitHub credentials in the session: a push-access request was refused because no GitHub account was linked → agent could not push; branch push requires the student. Rule in <code>AGENTS.md</code>: agents never push to <code>main</code>.</td></tr>
+<tr><td>Accounts</td><td>Appsmith (Practice #12): student signed in personally; agent never handled a password; public sharing performed only after explicit approval.</td></tr>
+<tr><td>Prompt injection — agent</td><td>Inputs read by the agent (repository files, PDFs, web pages, tool output) are data; only <code>AGENTS.md</code> of the student's own repository is treated as owner instructions. No instruction-like content was observed in the reviewed files.</td></tr>
+<tr><td>Prompt injection — application</td><td>No real LLM call; the explanation module uses a mock adapter. If a real LLM is connected, the free-text booking purpose becomes an injection vector; existing mitigations: input schema validation, output validation (status agreement, only supplied times, ≤ 2 sentences, ≤ 300 chars), timeout, deterministic fallback.</td></tr>
+</table>
+
+<!-- ============================ TASK 07 ============================ -->
+<h2>Task 07 — Comparison of approaches</h2>
+<div class="note">All times are wall-clock times of the AI agent (git commit timestamps, <code>evidence/lowcode_timing.txt</code>, tool timestamps of 30.11.2026), not human build times.</div>
+<table>
+<tr><th>Phase</th><th>Code-based (measured)</th><th>Low-code (measured)</th></tr>
+<tr><td>Setup</td><td>~1.5 min (npm ci, baseline checks)</td><td>~1 min (sign-in confirmed 17:56:09 → new app)</td></tr>
+<tr><td>Implementation</td><td>~3 min (contract 17:44:38 → UI 17:47:50)</td><td>~7.5 min (→ 18:04:38)</td></tr>
+<tr><td>Debugging</td><td>&lt; 1 min (1 lint warning)</td><td>~2 min (D1, D2; 18:04:38 → 18:06:36)</td></tr>
+<tr><td>Testing</td><td>~1 min (Vitest + headless UI)</td><td>~1 min (manual T1–T7, runner, mobile)</td></tr>
+<tr><td>Review + fix of 2 defects (Assignment #06)</td><td>~4 min (baseline re-run 15:30:41 → fix commits 15:34:46), incl. 8 regression tests</td><td>Not performed: no review/diff tooling; F2 fix would need editor change, redeploy, re-export, manual retest</td></tr>
+</table>
+<h3>7.1 Comparison matrix (evidence-based)</h3>
+<table>
+<tr><th style="width:17%">Criterion</th><th>Code-based</th><th>Low-code</th><th style="width:20%">Evidence</th></tr>
+<tr><td>Test pass count</td><td>8 / 8 shared; 147 / 147 automated</td><td>8 / 8 shared (after D2 repair); 0 automated outside the app</td><td>Task 04; <code>02_tests_before_after.txt</code></td></tr>
+<tr><td>Build time (agent)</td><td>~5.5 min + &lt;1 min debugging</td><td>~9.5 min + ~2 min debugging</td><td>commit times, <code>lowcode_timing.txt</code></td></tr>
+<tr><td>Customization</td><td>Full control of layout, messages, responsive behaviour (390 px without overflow)</td><td>Widget-level; logic required a JS object; label truncation at 375 px</td><td>Figs. 4–7; mobile screenshots</td></tr>
+<tr><td>Maintainability</td><td>Separated layers; regression tests; refactoring is type-checked</td><td>Widget rename silently rewrote JS references (D2)</td><td><code>lc_defect_rename_refactor.png</code></td></tr>
+<tr><td>Security controls</td><td>SAST/SCA tooling, CI gates, least-privilege workflow, reviewable diffs</td><td>Platform-managed runtime; sharing as a single switch; no dependency visibility</td><td>Task 06</td></tr>
+<tr><td>Portability / versioning</td><td>Git history (13 commits incl. Assignment #06), static build deployable anywhere</td><td>JSON export only; runs only on Appsmith; Git sync not configured</td><td><code>git log</code>; <code>appsmith-export.json</code></td></tr>
+<tr><td>Cost</td><td>0 (GitHub Pages, Actions free tier)</td><td>0 (free plan; Git sync / granular roles not used)</td><td>Platform plans</td></tr>
+<tr><td>Shared defect F2</td><td>Present; fix = 1 line + test</td><td>Present; fix = editor change + redeploy + manual retest</td><td>Task 05</td></tr>
+</table>
+<p><strong>Selection: code-based.</strong> Equal functional result (8 / 8) but strictly better verifiability: automated regression tests detected both Assignment #06 defects before and after the fix, changes are reviewable as diffs, CI enforces tests on every push, and the source is portable. The low-code build is adequate for a short-lived internal prototype; defect D2 shows that without diff review and automated tests, low-code changes can break logic silently.</p>
+
+<!-- ============================ TASK 08 ============================ -->
+<h2>Task 08 — Final engineering decision</h2>
+<table>
+<tr><th style="width:24%">Category</th><th>Items</th></tr>
+<tr><td>Confirmed defects</td><td>F1 reason-code misclassification; F2 non-canonical duration accepted (both builds); F3 excessive CI permissions; F5 vulnerable dev dependencies. Practice #12 low-code: D1, D2 (repaired).</td></tr>
+<tr><td>Fixes</td><td>R1 (F1) and R2 (F3) with 8 regression tests; 147 / 147 tests, typecheck, lint, build pass.</td></tr>
+<tr><td>Remaining limitations</td><td>F2 open; fixed reference time 09:00 (demo, not real clock); single room; low-code runner bypasses widget bindings; low-code narrow-screen layout issues.</td></tr>
+<tr><td>Residual security risks</td><td>F5 dev tooling advisories; F6 tag-pinned actions; no CSP header on GitHub Pages; Appsmith runtime not auditable (vendor trust); public share links (fictional data only).</td></tr>
+</table>
+<p><strong>Release decision: <span class="label warn">READY WITH CONDITIONS</span></strong> (code-based build, demo use with fictional data).</p>
+<ul>
+<li>C1 — branch <code>assignment-06</code> reviewed by the student and merged; CI green on <code>main</code>.</li>
+<li>C2 — F2 fixed in both builds simultaneously (contract revision: duration must match <code>^\d{1,3}$</code>; new shared case T9 “1e2 → INVALID_DURATION”).</li>
+<li>C3 — dev tooling upgraded (<code>vitest</code>, <code>vite</code>) until <code>npm audit</code> reports no critical/high advisories; actions pinned to commit SHAs.</li>
+</ul>
+
+<h3>8.1 Reflection on AI usefulness</h3>
+<p>Claude Opus 5.5 was most useful for systematic, evidence-producing work: it re-ran the baseline, enumerated eight candidate findings across correctness, security and CI configuration, and wrote reproduction probes before proposing any change. Two findings would have been easy to miss manually: the reason-code mapping searched for keywords anywhere in a message that also contains free-text booking data, and the CI workflow gave deploy and OIDC rights to the job that executes third-party install scripts. Not every suggestion held up. The claims about XSS in the result panel and fixture mutation through a shallow copy were unsupported; a SAST grep, a DAST payload and the T8 snapshot disproved them. The silent fallback to OVERLAP could not be reproduced and remains unverified. The agent's first headless UI run also reported every case as INVALID_START, which was a harness error in typing into the time field, not an application defect. Human verification therefore decided the outcome: tests were committed in a failing state first, fixes were accepted only when they turned green without changing T1–T8, and pushing was limited to a branch.</p>
+<p class="wc">Word count of 8.1: 179.</p>
+<h3>8.2 Next prioritized improvement</h3>
+<p>Fix F2 in both implementations in one change set: strict digit-only duration parsing in <code>validate.ts</code> and <code>Checker.js</code>, shared test case T9, Appsmith redeploy and re-export, and Appsmith Git sync, so low-code changes become reviewable diffs.</p>
+
+<!-- ============================ AI USE ============================ -->
+<h2>AI-use record</h2>
+<p><strong>AI assistant:</strong> Claude Opus 5.5 (Anthropic), claude.ai app with shell and browser tools. Earlier prototype: Bolt.new.</p>
+<table>
+<tr><th style="width:9%">Date</th><th style="width:22%">Prompt summary</th><th style="width:19%">Output used</th><th style="width:17%">Problems found</th><th style="width:15%">Changes made by student</th><th>Verification sources</th></tr>
+<tr><td>24.11.2026</td><td>Freeze baseline; write shared contract and T1–T8 before implementation</td><td>Baseline tag, <code>CONTRACT.md</code>, <code>testCases.ts</code></td><td>—</td><td>Scope: one room, fixed 09:00</td><td>Commit order; baseline run on own PC (108 passed)</td></tr>
+<tr><td>24.11.2026</td><td>Implement code-based contract and UI; CI workflow</td><td><code>src/contract/*</code>, UI, <code>pages.yml</code></td><td>Lint warning (fast refresh)</td><td>Reviewed commits before push</td><td>139 tests, typecheck, lint, build</td></tr>
+<tr><td>24.11.2026</td><td>Build Appsmith app in browser on student account</td><td>Deployed app, export</td><td>D1, D2</td><td>Signed in personally; approved public view-only sharing</td><td>Screenshots <code>lc_*</code>; export scan</td></tr>
+<tr><td>30.11.2026</td><td>Read Assignment #06 PDF; review code-based implementation read-only; list findings with evidence</td><td>Findings F1–F8</td><td>F4 unreproducible; F7, F8 unsupported; UI-harness false failure</td><td>Chose F1, F3 for fixing; deferred F2</td><td>Probes, <code>npm audit</code>, grep, headless Chrome</td></tr>
+<tr><td>30.11.2026</td><td>Write failing regression tests, then fix F1 and F3; SAST/DAST/SCA evidence; report</td><td>Commits <code>1da9f0a</code>–<code>980ca11</code>, this report</td><td>Test regex matched YAML comments (corrected)</td><td>Approved branch push; reviewed report</td><td><code>evidence/assignment06/*</code>; 147 / 147 tests</td></tr>
+</table>
+
+</body>
+</html>
