@@ -1,0 +1,31 @@
+## Assignment #06 — test evidence (2026-11-30T10:34:14Z, Node v22.23.5)
+
+### New regression tests BEFORE fixes (fix files stashed, tests present)
+   × Assignment #06 — R1: reason code derived from message prefix, not substring > R1-a overlap with a booking whose purpose contains "blocked" is OVERLAP, not BLOCKED 5ms
+   × Assignment #06 — R1: reason code derived from message prefix, not substring > R1-b engine mapping: purpose containing "duration" maps to OVERLAP, not TOO_LONG 1ms
+   × Assignment #06 — R2: CI least privilege > R2-a workflow-level token is read-only 1ms
+   × Assignment #06 — R2: CI least privilege > R2-c deploy job keeps exactly the rights it needs 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed | 4 passed (8)
+
+### Full suite AFTER fixes
+ ✓ tests/explainAvailability.test.ts (20 tests) 55ms
+ ✓ tests/booking.final.test.ts (23 tests) 5ms
+ ✓ tests/explain.cases.test.ts (11 tests) 56ms
+ ✓ tests/explain.regression.test.ts (8 tests) 84ms
+ ✓ tests/booking.first.test.ts (17 tests) 8ms
+ ✓ tests/contract.practice12.test.ts (26 tests) 6ms
+ ✓ tests/assignment06.review.test.ts (8 tests) 4ms
+ ✓ tests/room.picker.ui.test.tsx (6 tests) 34ms
+ ✓ tests/room.filtering.test.ts (10 tests) 4ms
+ ✓ tests/risk.regression.test.tsx (7 tests) 8ms
+ ✓ tests/contract.ui.test.tsx (5 tests) 18ms
+ ✓ tests/booking.boundaries.test.ts (6 tests) 3ms
+ Test Files  12 passed (12)
+      Tests  147 passed (147)
+
+### typecheck / lint / build
+typecheck exit=0
+lint exit=0
+dist/assets/index-9oLBT0CG.js   185.32 kB │ gzip: 56.84 kB
+✓ built in 2.27s

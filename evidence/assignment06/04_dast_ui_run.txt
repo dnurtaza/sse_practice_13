@@ -1,0 +1,22 @@
+## UI run (local production build, vite preview)
+T1 | 11:30 60 open => Available AVAILABLE Available: Allen Hall 101 is free 11:30–12:30.
+T2 | 10:30 60 open => Unavailable OVERLAP Unavailable: 10:30–11:30 overlaps with existing booking "CS101 Lecture" (10:00–11:00).
+T3 | 11:30 60 blocked => Unavailable BLOCKED Unavailable: Allen Hall 101 is blocked and cannot be booked.
+T4 | 11:30 0 open => Check your input INVALID_DURATION Duration must be a whole number of minutes greater than 0.
+T5 | 11:30 121 open => Check your input TOO_LONG Duration must be at most 120 minutes (you entered 121).
+T6 | 08:00 60 open => Check your input PAST_TIME Start time must be in the future (after 09:00).
+T7 | 11:00 60 open => Available AVAILABLE Available: Allen Hall 101 is free 11:00–12:00.
+T1-repeat | 11:30 60 open => Available AVAILABLE Available: Allen Hall 101 is free 11:30–12:30.
+T2-repeat | 10:30 60 open => Unavailable OVERLAP Unavailable: 10:30–11:30 overlaps with existing booking "CS101 Lecture" (10:00–11:00).
+
+## DAST — safe runtime checks on own local build only
+empty start => Check your input INVALID_START Enter a start time in HH:MM format.
+empty duration => Check your input INVALID_DURATION Duration must be a whole number of minutes greater than 0.
+negative => Check your input INVALID_DURATION Duration must be a whole number of minutes greater than 0.
+decimal => Check your input INVALID_DURATION Duration must be a whole number of minutes greater than 0.
+end after 24:00 => Check your input OUT_OF_DAY The booking must end by 24:00 on the same day.
+HTML payload in duration (number input sanitises to empty) => Check your input INVALID_DURATION Duration must be a whole number of minutes greater than 0.
+exponent 1e2 (finding F2) => Available AVAILABLE Available: Allen Hall 101 is free 11:30–13:10.
+
+RUNNER 8 / 8 passed
+dialogs fired: 0 | page errors: 0

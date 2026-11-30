@@ -1,0 +1,46 @@
+## SAST — source inspection (grep-based, src/ and lowcode/)
+$ grep -rnE "dangerouslySetInnerHTML|innerHTML|outerHTML|document.write|eval\(|new Function" src lowcode/Checker.js
+(no matches)
+$ grep -rniE "api[_-]?key|secret|password|token|bearer" src lowcode .github index.html
+src/explain/mockLlmAdapter.ts:20: * MOCK LLM adapter — no network calls, no secrets, no external dependencies.
+lowcode/APPSMITH_GUIDE.md:68:   in this repository. Before committing, open it and confirm it contains no tokens,
+$ ls -a | grep -i env
+(no .env files)
+$ grep -rnE "fetch\(|XMLHttpRequest|localStorage|sessionStorage" src
+(no network or browser storage calls)
+$ grep -nE "includes\(" src/explain/explainAvailability.ts  (finding F1 pattern)
+48:  if (!REASON_CODES.includes(input.reasonCode as ReasonCode)) return false;
+$ grep -oE "<e-mail pattern>" lowcode/appsmith-export.json | wc -l
+0 e-mail addresses found in the Appsmith export
+
+## SCA — dependency review
+$ npm audit --omit=dev   (packages shipped to the browser)
+found 0 vulnerabilities
+$ npm audit   (including dev tooling)
+totals {'info': 0, 'low': 2, 'moderate': 7, 'high': 13, 'critical': 2, 'total': 24}
+  critical tinypool transitive fixAvailable= True
+  critical vitest direct fixAvailable= True
+  high brace-expansion transitive fixAvailable= True
+  high browserslist transitive fixAvailable= True
+  high cross-spawn transitive fixAvailable= True
+  high flatted transitive fixAvailable= True
+  high glob transitive fixAvailable= True
+  high js-yaml transitive fixAvailable= True
+  high minimatch transitive fixAvailable= True
+  high nanoid transitive fixAvailable= True
+  high picomatch transitive fixAvailable= True
+  high postcss direct fixAvailable= True
+  high rollup transitive fixAvailable= True
+  high source-map-js transitive fixAvailable= True
+  high vite direct fixAvailable= True
+$ npm ls --omit=dev --depth=0
++-- lucide-react@0.446.0
++-- react-dom@18.3.1
+`-- react@18.3.1
+
+
+## CI workflow — third-party actions (pinned by tag, not by commit SHA)
+24:      - uses: actions/checkout@v4
+25:      - uses: actions/setup-node@v4
+34:      - uses: actions/upload-pages-artifact@v3
+49:        uses: actions/deploy-pages@v4
