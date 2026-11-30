@@ -121,21 +121,26 @@ export async function explainAvailability(
   return { explanation: output.explanation, source: 'adapter' };
 }
 
-/** Derive a single ReasonCode from the deterministic ValidationResult. */
+/**
+ * Derive a single ReasonCode from the deterministic ValidationResult.
+ * Assignment #06 fix R1: match the fixed message PREFIXES produced by
+ * checkAvailability (src/booking.ts) instead of substrings anywhere in the text.
+ * The overlap reason embeds the free-text booking purpose, so a purpose such as
+ * "Room blocked for exam" previously matched 'blocked' and was misreported as BLOCKED.
+ */
+const REASON_PREFIXES: ReadonlyArray<readonly [string, ReasonCode]> = [
+  ['Start and end times must be valid numbers', 'INVALID_INTERVAL'],
+  ['Times must fall within a single day', 'INVALID_INTERVAL'],
+  ['Start time must be earlier than end time', 'INVALID_INTERVAL'],
+  ['Start time must be strictly after the current time', 'PAST_TIME'],
+  ['Booking duration cannot exceed', 'TOO_LONG'],
+  ['This room is currently marked as blocked', 'BLOCKED'],
+  ['Overlaps with existing booking', 'OVERLAP'],
+];
+
 export function resultToReasonCode(result: ValidationResult): ReasonCode {
   if (result.decision === 'available') return 'AVAILABLE';
   const reason = result.reasons[0] ?? '';
-  const t = reason.toLowerCase();
-  if (
-    t.includes('valid numbers') ||
-    t.includes('within a single day') ||
-    t.includes('earlier than end time')
-  ) {
-    return 'INVALID_INTERVAL';
-  }
-  if (t.includes('strictly after the current time')) return 'PAST_TIME';
-  if (t.includes('cannot exceed') || t.includes('duration')) return 'TOO_LONG';
-  if (t.includes('blocked')) return 'BLOCKED';
-  if (t.includes('overlaps')) return 'OVERLAP';
-  return 'INVALID_INTERVAL';
+  const hit = REASON_PREFIXES.find(([prefix]) => reason.startsWith(prefix));
+  return hit ? hit[1] : 'INVALID_INTERVAL';
 }
