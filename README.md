@@ -1,37 +1,63 @@
-# Smart Campus Room Availability Checker — Practice #12
+# Smart Campus Room Availability Checker — Practice #13
 
-Code-based vs low-code comparison of the same feature (AI-Driven Software Engineering, Practice #12).
+Team workflow practice (AI-Driven Software Engineering, Lesson #13): Git baseline, issue tracking,
+feature branch, pull request, human code review, simulated multi-agent AI review, background-agent task design.
+
 Student: Daniyal Nurtaza (24B031075), Tuesday 16:00–19:00. AI tool: Claude Opus 5.5 (Anthropic).
+Imported from [`dnurtaza/sse_practice_12`](https://github.com/dnurtaza/sse_practice_12) (Practice #12 + Assignment #06 final state) with full commit history.
 
 ## Links
 | What | Link |
 |---|---|
-| Live demo — code-based (GitHub Pages) | `https://dnurtaza.github.io/sse_practice_12/` (published by CI after push) |
-| Live demo — low-code (Appsmith, public) | https://app.appsmith.com/app/smart-campus-checker-practice-12/page1-6b058982b238dbe867c49d06 |
-| Report | [docs/PRACTICE12_REPORT.md](docs/PRACTICE12_REPORT.md) (also `docs/Practice12_Report.docx`) |
-| Shared requirement / AC sheet | [docs/CONTRACT.md](docs/CONTRACT.md) |
-| Low-code export | [lowcode/appsmith-export.json](lowcode/appsmith-export.json), logic: [lowcode/Checker.js](lowcode/Checker.js) |
-| Evidence (logs, screenshots) | [evidence/](evidence/) |
+| Live demo (GitHub Pages, published by CI on push to `main`) | `https://dnurtaza.github.io/sse_practice_13/` |
+| Practice #13 report | [docs/practice13/PRACTICE13_REPORT.md](docs/practice13/PRACTICE13_REPORT.md) |
+| Shared contract / acceptance criteria | [docs/CONTRACT.md](docs/CONTRACT.md) |
+| Agent rules | [AGENTS.md](AGENTS.md) |
 
-> **Note:** the low-code Appsmith app was built by the AI agent in the browser on the student's account (see report).
+## Requirements
+- Node.js 22 (CI uses `node-version: 22`), npm 10+
+- No accounts, API keys or environment variables are needed. Fictional data only.
 
-## Structure
-- `src/booking.ts` — Practice #11 rule engine (unchanged)
-- `src/contract/` — Practice #12 contract: validation, availability calculation, shared test cases
-- `src/components/ContractChecker.tsx`, `src/Root.tsx` — UI (Practice #12 tab + Practice #11 tab)
-- `tests/` — Vitest suite (139 tests)
-- `lowcode/` — Appsmith JS object, build guide and export
-- `.github/workflows/pages.yml` — CI (test, typecheck, lint, build) and GitHub Pages deploy
-
-## Run locally
+## Setup
 ```bash
+git clone https://github.com/dnurtaza/sse_practice_13.git
+cd sse_practice_13
 npm ci
-npm test            # 139 tests
-npm run typecheck
-npm run lint
-npm run build
-npm run dev
 ```
 
+## Run
+```bash
+npm run dev        # local dev server (Vite)
+npm run build      # production build into dist/
+npm run preview    # serve dist/
+```
+
+## Test
+| Command | Purpose |
+|---|---|
+| `npm test` | Vitest suite (all files in `tests/`) |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm run lint` | ESLint |
+| `npm run build` | Vite build |
+
+Single file: `npx vitest run tests/contract.practice12.test.ts`.
+
+## Team workflow (merge gate)
+1. Issue first (problem, reproduction, acceptance criteria, owner, labels).
+2. Branch per issue: `fix/<topic>` or `test/<topic>`; never push to `main`.
+3. Commit messages reference the issue: `fix(validation): ... (#1)`.
+4. Pull request into `main`: problem, changed files, test evidence, risks, `Closes #N`.
+5. CI (`.github/workflows/ci.yml`) runs test, typecheck, lint, build on every PR.
+6. Merge only after CI is green **and** a teammate (not the author) approves.
+
+## Structure
+- `src/booking.ts` — rule engine (`checkAvailability`)
+- `src/contract/` — shared contract: validation (`validate.ts`), availability (`checkContract.ts`), test cases T1–T7
+- `src/components/`, `src/Root.tsx` — UI
+- `tests/` — Vitest suite
+- `lowcode/` — Appsmith JS object and export (Practice #12)
+- `.github/workflows/` — `ci.yml` (PR checks), `pages.yml` (checks + Pages deploy on `main`)
+- `docs/`, `evidence/` — reports, logs, screenshots
+
 ## Data
-Fictional data only. No login, no database, no backend, no booking creation.
+Fictional data only. No login, no database, no backend, no booking creation. No secrets in the repository.

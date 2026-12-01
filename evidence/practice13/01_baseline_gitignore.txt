@@ -1,0 +1,20 @@
+# Practice #13 baseline checks (2026-12-01T10:51:57Z, node v22.23.5)
+## git check-ignore (expect each path ignored)
+.env                   IGNORED
+.env.local             IGNORED
+.env.production        IGNORED
+secrets.pem            IGNORED
+private.key            IGNORED
+node_modules/x         IGNORED
+dist/index.html        IGNORED
+coverage/index.html    IGNORED
+app.log                IGNORED
+tsconfig.tsbuildinfo   IGNORED
+.env.example           NOT-IGNORED (intended)
+## tracked files matching secret patterns
+none
+## content scan for hard-coded credentials
+none
+no token prefixes
+## generated files tracked?
+none

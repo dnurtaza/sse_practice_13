@@ -21,3 +21,11 @@ dist-ssr
 *.sln
 *.sw?
 .env
+
+# Practice #13: secrets and generated artefacts
+.env.*
+!.env.example
+*.pem
+*.key
+coverage
+*.tsbuildinfo
