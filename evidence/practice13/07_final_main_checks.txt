@@ -1,0 +1,22 @@
+# Practice #13 final: main after merge of PR #3 (82d8f66)
+# date: 2026-12-01T11:50:19Z | node v22.23.5 | HEAD 82d8f66 | branch docs/practice13-report
+$ npm test  -> exit=0
+ ✓ tests/explainAvailability.test.ts (20 tests) 62ms
+ ✓ tests/booking.final.test.ts (23 tests) 9ms
+ ✓ tests/explain.cases.test.ts (11 tests) 61ms
+ ✓ tests/practice13.duration-feedback.test.ts (15 tests) 9ms
+ ✓ tests/explain.regression.test.ts (8 tests) 85ms
+ ✓ tests/booking.first.test.ts (17 tests) 8ms
+ ✓ tests/contract.practice12.test.ts (26 tests) 6ms
+ ✓ tests/assignment06.review.test.ts (8 tests) 7ms
+ ✓ tests/room.picker.ui.test.tsx (6 tests) 18ms
+ ✓ tests/room.filtering.test.ts (10 tests) 7ms
+ ✓ tests/contract.ui.test.tsx (6 tests) 14ms
+ ✓ tests/risk.regression.test.tsx (7 tests) 12ms
+ ✓ tests/booking.boundaries.test.ts (6 tests) 6ms
+ Test Files  13 passed (13)
+      Tests  163 passed (163)
+$ npm run typecheck  -> exit=0
+$ npm run lint  -> exit=0
+$ npm run build  -> exit=0
+✓ built in 2.58s
