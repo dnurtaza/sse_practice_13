@@ -44,6 +44,22 @@ describe('Issue #1/#2: feedback for duration > 120 minutes (AC2, AC6)', () => {
   });
 });
 
+describe('PR #3 review: readable feedback for very large values (AC6)', () => {
+  it('P13-14 huge value is not shown in exponent notation', () => {
+    const r = run('11:30', '999999999999999999999');
+    expect(r.reasonCode).toBe('TOO_LONG');
+    expect(r.message).not.toMatch(/e\+|Infinity/);
+    expect(r.message).toContain('more than 9999 minutes');
+    expect(r.message).toContain('Enter a duration from 1 to 120 minutes');
+  });
+
+  it('P13-15 values up to 9999 are echoed exactly; 10000 is capped', () => {
+    expect(run('11:30', 9999).message).toContain('9999 minutes is 9879 minutes over');
+    expect(run('11:30', 10000).message).toContain('more than 9999 minutes');
+    expect(run('11:30', 10000).message).not.toContain('10000');
+  });
+});
+
 describe('Issue #2: unchanged decisions around the change (AC2–AC5)', () => {
   it('P13-07 duration 0 keeps INVALID_DURATION and its original message', () => {
     const r = run('11:30', 0);
