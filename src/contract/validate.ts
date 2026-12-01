@@ -8,6 +8,25 @@ export type ValidationOutcome =
 
 const HHMM = /^([01]\d|2[0-3]):([0-5]\d)$/;
 
+const minutes = (n: number) => `${n} minute${n === 1 ? '' : 's'}`;
+
+/** Largest value echoed verbatim; above it the message avoids exponent notation (PR #3 review). */
+const ECHO_LIMIT_MINUTES = 9999;
+
+/**
+ * Practice #13, Issue #1: AC6 feedback for duration > limit.
+ * States the entered value, the limit, the excess and the valid range.
+ * Wording only; the TOO_LONG decision and evaluation order are unchanged.
+ */
+function tooLongMessage(duration: number): string {
+  const max = MAX_BOOKING_DURATION_MINUTES;
+  const fix = `Enter a duration from 1 to ${max} minutes.`;
+  if (duration > ECHO_LIMIT_MINUTES) {
+    return `Duration too long: more than ${ECHO_LIMIT_MINUTES} minutes exceeds the ${max}-minute limit. ${fix}`;
+  }
+  return `Duration too long: ${minutes(duration)} is ${minutes(duration - max)} over the ${max}-minute limit. ${fix}`;
+}
+
 /**
  * Input validation only (AC1, AC2, AC6). No booking data is read here.
  * Order of checks defines which message the user sees first.
@@ -29,11 +48,7 @@ export function validateRequest(req: ContractRequest, nowMinutes: number): Valid
     };
   }
   if (duration > MAX_BOOKING_DURATION_MINUTES) {
-    return {
-      ok: false,
-      reasonCode: 'TOO_LONG',
-      message: `Duration must be at most ${MAX_BOOKING_DURATION_MINUTES} minutes (you entered ${duration}).`,
-    };
+    return { ok: false, reasonCode: 'TOO_LONG', message: tooLongMessage(duration) };
   }
   if (start <= nowMinutes) {
     return {

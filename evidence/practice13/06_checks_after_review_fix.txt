@@ -1,0 +1,22 @@
+# PR #3 review round 1 — after fix (working tree on fix/duration-feedback)
+# date: 2026-12-01T11:37:39Z | node v22.23.5 | HEAD 4845d8e | branch fix/duration-feedback
+$ npm test  -> exit=0
+ ✓ tests/explainAvailability.test.ts (20 tests) 60ms
+ ✓ tests/booking.final.test.ts (23 tests) 10ms
+ ✓ tests/explain.cases.test.ts (11 tests) 57ms
+ ✓ tests/practice13.duration-feedback.test.ts (15 tests) 6ms
+ ✓ tests/explain.regression.test.ts (8 tests) 86ms
+ ✓ tests/booking.first.test.ts (17 tests) 11ms
+ ✓ tests/contract.practice12.test.ts (26 tests) 11ms
+ ✓ tests/assignment06.review.test.ts (8 tests) 4ms
+ ✓ tests/room.picker.ui.test.tsx (6 tests) 18ms
+ ✓ tests/room.filtering.test.ts (10 tests) 7ms
+ ✓ tests/contract.ui.test.tsx (6 tests) 17ms
+ ✓ tests/risk.regression.test.tsx (7 tests) 16ms
+ ✓ tests/booking.boundaries.test.ts (6 tests) 4ms
+ Test Files  13 passed (13)
+      Tests  163 passed (163)
+$ npm run typecheck  -> exit=0
+$ npm run lint  -> exit=0
+$ npm run build  -> exit=0
+✓ built in 2.79s

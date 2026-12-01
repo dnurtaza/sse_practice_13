@@ -1,0 +1,21 @@
+# Issue #2 regression test BEFORE fix (expected red for message assertions)
+# HEAD before commit: ea66389, branch fix/duration-feedback
+$ npx vitest run tests/practice13.duration-feedback.test.ts
+   × Issue #1/#2: feedback for duration > 120 minutes (AC2, AC6) > P13-02 message states the entered value, the limit and the excess 7ms
+   × Issue #1/#2: feedback for duration > 120 minutes (AC2, AC6) > P13-03 message tells the user how to fix the input 1ms
+   × Issue #1/#2: feedback for duration > 120 minutes (AC2, AC6) > P13-04 excess is pluralised correctly for larger values 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/practice13.duration-feedback.test.ts > Issue #1/#2: feedback for duration > 120 minutes (AC2, AC6) > P13-02 message states the entered value, the limit and the excess
+AssertionError: expected 'Duration must be at most 120 minutes …' to contain '121 minutes'
+Expected: "121 minutes"
+Received: "Duration must be at most 120 minutes (you entered 121)."
+ FAIL  tests/practice13.duration-feedback.test.ts > Issue #1/#2: feedback for duration > 120 minutes (AC2, AC6) > P13-03 message tells the user how to fix the input
+AssertionError: expected 'Duration must be at most 120 minutes …' to contain 'Enter a duration from 1 to 120 minutes'
+Expected: "Enter a duration from 1 to 120 minutes"
+Received: "Duration must be at most 120 minutes (you entered 121)."
+ FAIL  tests/practice13.duration-feedback.test.ts > Issue #1/#2: feedback for duration > 120 minutes (AC2, AC6) > P13-04 excess is pluralised correctly for larger values
+AssertionError: expected 'Duration must be at most 120 minutes …' to contain '60 minutes over'
+Expected: "60 minutes over"
+Received: "Duration must be at most 120 minutes (you entered 180)."
+ Test Files  1 failed (1)
+      Tests  3 failed | 10 passed (13)

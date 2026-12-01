@@ -1,0 +1,9 @@
+# PR #3 review round 1 — new tests BEFORE fix (HEAD 4845d8e)
+$ npx vitest run tests/practice13.duration-feedback.test.ts tests/contract.ui.test.tsx
+   × PR #3 review: readable feedback for very large values (AC6) > P13-14 huge value is not shown in exponent notation 5ms
+   × PR #3 review: readable feedback for very large values (AC6) > P13-15 values up to 9999 are echoed exactly; 10000 is capped 3ms
+ ✓ tests/contract.ui.test.tsx (6 tests) 18ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
++ Received: 
+Received: "Duration too long: 10000 minutes is 9880 minutes over the 120-minute limit. Enter a duration from 1 to 120 minutes."
+      Tests  2 failed | 19 passed (21)

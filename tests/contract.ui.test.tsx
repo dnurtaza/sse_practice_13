@@ -41,4 +41,14 @@ describe('Practice #12 contract UI', () => {
     expect(html).toContain('Check your input');
     expect(html).toContain('INVALID_DURATION');
   });
+
+  it('C-UI6 (Practice #13, PR #3 review) 121-minute request renders the TOO_LONG feedback text', () => {
+    const r = checkContract({ startTime: '11:30', durationMinutes: 121, blocked: false }, CONTRACT_ROOM, CONTRACT_NOW_MINUTES);
+    const html = renderToStaticMarkup(<ContractResultPanel result={r} />);
+    expect(html).toContain('Check your input');
+    expect(html).toContain('TOO_LONG');
+    expect(html).toContain('Duration too long: 121 minutes is 1 minute over the 120-minute limit.');
+    expect(html).toContain('Enter a duration from 1 to 120 minutes.');
+    expect(html).toContain('role="alert"');
+  });
 });
